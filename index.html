@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shaded Space Access: Our School Courtyard - English Research Project</title>
+<style>
+:root{
+ --ink:#ffffff;--text:#c9ccd1;--muted:#9aa0a6;--line:#3c4043;
+ --blue:#8ab4f8;--blue-soft:#1e2836;--bg:#0e0f11;--panel:#15171a;--card:#1b1d21;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,"Helvetica Neue",sans-serif;
+ font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;
+ -webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3,h4,b,strong{color:var(--ink)}
+::selection{background:#2b3a52;color:#fff}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:840px;margin:0 auto;padding:0 24px}
+
+nav{position:sticky;top:0;z-index:10;background:rgba(14,15,17,.96);border-bottom:1px solid var(--line)}
+nav .bar{max-width:1100px;margin:0 auto;padding:0 24px;height:62px;display:flex;align-items:center;gap:24px}
+nav .brand{font-size:19px;color:var(--ink);font-weight:500;display:flex;align-items:center;gap:10px;white-space:nowrap}
+nav .dot{width:10px;height:10px;border-radius:50%;background:var(--blue);display:inline-block}
+nav .links{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
+nav .links a{font-size:14px;color:var(--muted)}
+nav .links a:hover{color:var(--ink);text-decoration:none}
+
+header.hero{padding:86px 0 10px;text-align:center}
+header.hero h1{font-size:62px;line-height:1.05;font-weight:500;letter-spacing:-2.4px;margin:0 auto 20px;max-width:780px}
+header.hero p.sub{font-size:20px;color:var(--muted);max-width:620px;margin:0 auto;line-height:1.55}
+.tagline{display:inline-block;margin-bottom:22px;padding:5px 14px;border-radius:100px;background:var(--blue-soft);color:var(--blue);font-size:13px;font-weight:500}
+
+.names{display:grid;grid-template-columns:1fr 1fr;margin:52px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:left}
+.names .n{padding:22px 20px;border-left:1px solid var(--line)}
+.names .n:first-child{border-left:0;padding-left:0}
+.names .who{font-size:19px;color:var(--ink);font-weight:600;letter-spacing:-.3px}
+.names .role{font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:var(--blue);margin:6px 0 6px}
+.names .what{font-size:14.5px;color:var(--muted);line-height:1.5;margin:0}
+.namesline{font-size:15px;color:var(--muted);margin:18px 0 0;text-align:center}
+
+section{padding:56px 0;border-top:1px solid var(--line);margin-top:48px}
+.kicker{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);font-weight:600;margin:0 0 10px}
+h2{font-size:34px;line-height:1.2;font-weight:500;letter-spacing:-1px;margin:0 0 18px;max-width:680px}
+h3{font-size:18px;font-weight:600;margin:0 0 8px}
+p{margin:0 0 16px}
+.lead{font-size:19.5px;line-height:1.6}
+
+.src{font-size:13.5px;line-height:1.55;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin:16px 0 0}
+.src b{color:var(--ink);font-weight:600}
+.src a{word-break:break-word}
+
+.card{border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:0 0 14px;background:var(--card);break-inside:avoid}
+.card h3{display:flex;align-items:baseline;gap:10px;font-size:19px}
+.num{color:var(--blue);font-size:13px;font-weight:600;border:1px solid var(--blue);border-radius:50%;width:22px;height:22px;flex:0 0 22px;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.card p{margin:0 0 10px;font-size:16px}
+.card p:last-of-type{margin-bottom:0}
+.card .src{margin-top:12px;border-top:0;padding-top:0}
+
+.pull{margin:34px 0 0;border-left:3px solid var(--blue);padding:2px 0 2px 28px;break-inside:avoid}
+.pull p{font-size:27px;line-height:1.42;color:#eef0f2;letter-spacing:-.5px;margin:0 0 12px;font-weight:400}
+.pull p:last-of-type{margin-bottom:0}
+.pull cite{display:block;margin-top:20px;font-size:13.5px;font-style:normal;color:var(--muted);line-height:1.55;border-top:1px solid var(--line);padding-top:12px}
+
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0 0}
+.ccard{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;break-inside:avoid}
+.ccard .top{padding:18px 20px;border-bottom:1px solid var(--line);background:var(--panel)}
+.ccard .who{font-size:20px;color:var(--ink);font-weight:600;letter-spacing:-.3px}
+.ccard .role{font-size:13px;letter-spacing:1.1px;text-transform:uppercase;color:var(--blue);margin-top:6px}
+.ccard dl{margin:0;padding:6px 20px 18px}
+.ccard dt{font-size:11.5px;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.ccard dd{margin:0;font-size:15.5px;line-height:1.55}
+.ccard .src{margin:0;padding:0 20px 18px;border-top:0}
+
+.fig{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:24px 24px 18px;margin:26px 0 0;break-inside:avoid}
+.fig .cap{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+.bar{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:14px;margin:0 0 14px}
+.bar .lbl{font-size:14px;color:var(--text);line-height:1.35}
+.bar .track{background:#23262a;border-radius:8px;height:34px;position:relative;overflow:hidden}
+.bar .fill{height:100%;border-radius:8px;background:#3b5a86;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font-size:13px;color:#fff;font-weight:600}
+.bar.hot .fill{background:#7a4a3a}
+.bar.mid .fill{background:#3b5a86}
+.bar.low .fill{background:#2f6b57}
+.fig .note{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+
+table.data{width:100%;border-collapse:collapse;margin:22px 0 0;font-size:13.5px;table-layout:fixed}
+table.data th{text-align:left;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:600;padding:0 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:bottom}
+table.data td{padding:10px 8px 10px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5;overflow-wrap:anywhere}
+table.data th{padding-right:8px}
+table.data td:first-child,table.data th:first-child{white-space:nowrap}
+table.data tr.example td{color:#6f757b;font-style:italic}
+table.data .exlabel{font-size:12.5px;color:var(--muted);margin:10px 0 0;font-style:normal}
+
+.blanks{border:1px dashed var(--line);border-radius:12px;padding:18px 20px;margin:20px 0 0;background:var(--panel)}
+.blanks p{margin:0 0 10px;font-size:15.5px}
+.blanks p:last-child{margin:0}
+.blanks .blank{display:inline-block;min-width:80px;border-bottom:1px solid var(--muted);height:1.1em}
+
+.answer{border:1px solid var(--blue);border-radius:14px;padding:22px 24px;margin:24px 0 0;break-inside:avoid}
+.answer .q{font-size:14px;letter-spacing:.4px;text-transform:uppercase;color:var(--blue);font-weight:600;margin:0 0 10px}
+.answer p:last-child{margin-bottom:0}
+
+footer{border-top:1px solid var(--line);margin-top:60px;padding:40px 0 72px;background:var(--panel)}
+footer h4{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+footer ol{padding-left:20px;margin:0 0 22px}
+footer li{font-size:13.5px;color:var(--muted);margin-bottom:10px;line-height:1.5}
+footer li b{color:var(--ink)}
+footer li a{word-break:break-word}
+footer .note{font-size:13.5px;color:var(--muted);margin:0}
+
+@media (max-width:760px){
+header.hero{padding:56px 0 6px}
+header.hero h1{font-size:38px;letter-spacing:-1.2px}
+header.hero p.sub{font-size:18px}
+.names{grid-template-columns:1fr}
+.names .n{border-left:0;border-top:1px solid var(--line);padding:18px 0}
+.names .n:first-child{border-top:0}
+h2{font-size:27px}
+nav .links{display:none}
+.compare{grid-template-columns:1fr}
+.bar{grid-template-columns:1fr;gap:6px}
+table.data{font-size:13px}
+}
+
+@page{size:A4;margin:14mm}
+@media print{
+ nav{display:none}
+ body{background:#0e0f11;font-size:10.5pt;line-height:1.55}
+ .wrap{padding:0 10mm}
+ header.hero{padding:14px 0 0}
+ header.hero h1{font-size:40pt;margin-bottom:10px}
+ header.hero p.sub{font-size:13pt}
+ section{padding:18px 0;margin-top:12px;break-inside:auto}
+ h2{font-size:21pt;margin-bottom:10px}
+ h3{font-size:12.5pt}
+ .lead{font-size:12pt}
+ .card{padding:14px 16px;margin-bottom:10px}
+ .card p{font-size:10pt}
+ .ccard dd{font-size:10pt}
+ .ccard dt{margin:9px 0 2px}
+ table.data{font-size:9pt}
+ table.data td{padding:6px 6px 6px 0}
+ .src{font-size:9pt}
+ .card,.fig,.answer,.pull{break-inside:avoid}
+ .ccard{break-inside:auto}
+ .compare{break-inside:auto}
+ h2,h3{break-after:avoid}
+ footer li{font-size:9pt}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="bar">
+  <div class="brand"><span class="dot"></span>English Project</div>
+  <div class="links">
+    <a href="#question">Question</a>
+    <a href="#science">Science</a>
+    <a href="#evidence">Evidence</a>
+    <a href="#method">Measurements</a>
+    <a href="#answer">Answer</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="tagline">English &middot; Research Project &middot; Grade 12</span>
+  <h1>Shaded Space Access</h1>
+  <p class="sub">How much shaded space does our school courtyard really have, and who can actually use it at break?</p>
+  <div class="names">
+    <div class="n"><div class="who">The problem</div><div class="role">Shaded space access</div><p class="what">How much of the courtyard is in shade, at what time, and how many students can actually sit in it during break.</p></div>
+    <div class="n"><div class="who">What I count</div><div class="role">Usable shade</div><p class="what">Shaded ground that is open to students, big enough to sit in, and still shaded at the hour break actually happens.</p></div>
+  </div>
+  <p class="namesline">Shade that exists is not the same as shade you can sit in.</p>
+</div></header>
+
+<section id="question"><div class="wrap">
+  <p class="kicker">01 &middot; My question</p>
+  <h2>How much of our courtyard is actually shaded?</h2>
+  <p class="lead">In summer, the courtyard of our school is one of the hottest places in the building. Most of it is concrete and asphalt, with nothing over it. At break, the shaded corner fills up in a minute and everyone else stands in the corridors or in the sun.</p>
+  <p>So my project is not really about temperature. It is about shaded space: how much of the courtyard is in shade, when during the day that shade exists, how much of the yard it covers, and how many students can sit in it and get out of the sun.</p>
+  <p>That gives me a question I can measure:</p>
+  <div class="answer">
+    <p class="q">My research question</p>
+    <p>How much shaded, usable space does our school courtyard have during break, who can actually get to it, and what would it take to give every student a shaded place to sit?</p>
+  </div>
+  <p style="margin-top:20px">My title, Shaded Space Access, is the short version of that question. The word access is the important one: it is not only how much shade the yard has, it is whether students can get to it.</p>
+  <p class="src"><b>Why this matters where I live:</b> in May 2025 the Egyptian Meteorological Authority reported Cairo at 40&deg;C in the shade, and 43&deg;C in Luxor and Aswan. That was a heatwave in spring, not even the top of summer. <a href="https://apanews.net/egypt-bakes-under-brief-but-intense-43c-heatwave/">apanews.net/egypt-bakes-under-brief-but-intense-43c-heatwave</a></p>
+
+  <h3 style="margin-top:38px;font-size:22px">Why I chose this topic</h3>
+  <div class="card"><h3><span class="num">1</span>There is a lot of research to use</h3><p>Trees, shade and heat have been measured for years, so I can find real numbers instead of opinions. Every number in this project comes with the source under it.</p></div>
+  <div class="card"><h3><span class="num">2</span>It is a real problem in our school courtyard</h3><p>It is not a made-up example. I can stand in the yard at break and see that most students have nowhere shaded to sit.</p></div>
+  <div class="card"><h3><span class="num">3</span>Shade and heat can actually be measured</h3><p>I can mark the shaded area on a plan of the yard, measure it, time it through the day, and count how many students fit in it. With a thermometer I can also measure the surface temperature in the sun and in the shade.</p></div>
+  <div class="card"><h3><span class="num">4</span>It joins science with design and cost</h3><p>It is not only physics. I also have to think about where a tree or a structure would go, what it costs, who maintains it, and what happens to it in winter.</p></div>
+  <div class="card"><h3><span class="num">5</span>The result can really be used</h3><p>If I finish with a real number for our courtyard and a plan that fits the budget, the school could actually do it. That is more useful than a project that only exists in a notebook.</p></div>
+</div></section>
+
+<section id="science"><div class="wrap">
+  <p class="kicker">02 &middot; The science</p>
+  <h2>Why a shaded metre is worth more than a sunny one</h2>
+  <p>This is the part that connects to our unit on the greenhouse effect.</p>
+  <p>Sunlight comes down as short-wave radiation and passes through the atmosphere. When it hits the ground, the ground absorbs it and gets warmer, then gives the heat back as long-wave (infrared) radiation. Greenhouse gases in the air absorb part of that and send some of it back down, so less heat escapes. That is the greenhouse effect. It is why the planet is warm enough to live on, and it is also why extra heat gets trapped when we add more gases.</p>
+  <p>In a city or a school yard the same thing happens faster, because concrete, asphalt and rubber absorb much more heat than soil and plants do. The US Environmental Protection Agency explains that buildings, roads and other hard surfaces absorb and re-emit the sun's heat more than natural landscapes do, so built-up areas become islands of higher temperature. In the United States, that heat island effect makes daytime temperatures about 1 to 7&deg;F higher (roughly 0.5 to 4&deg;C) and night-time temperatures about 2 to 5&deg;F higher than in the areas around the city.</p>
+  <p class="src"><b>Source:</b> US EPA, <i>What Are Heat Islands?</i> <a href="https://www.epa.gov/heatislands/what-are-heat-islands">epa.gov/heatislands/what-are-heat-islands</a></p>
+
+  <p style="margin-top:22px">Shade works at the first step. If something blocks the sunlight before it reaches the concrete, that energy never gets absorbed in the first place, so the surface stays much cooler. And a cooler surface gives back much less heat to the air above it.</p>
+  <p>But there is a second step, and it depends on what is making the shade. Plants pull water up through their roots and let it evaporate from their leaves. Evaporating water takes energy, and that energy comes out of the air around the leaves, so the air itself gets cooler. The EPA calls this evapotranspiration, and describes it as cooling the air by using heat from the air to evaporate water. A wall, a roof or a fabric sail does not do this: it blocks the sun, then heats up itself and gives that heat back to the air under it. So two yards can have the same amount of shadow and still not feel the same.</p>
+  <p class="src"><b>Source:</b> US EPA, <i>Benefits of Trees and Vegetation</i> <a href="https://www.epa.gov/heatislands/benefits-trees-and-vegetation">epa.gov/heatislands/benefits-trees-and-vegetation</a></p>
+
+  <p style="margin-top:22px">So there are two different temperatures in this project, and they are not the same:</p>
+  <div class="card"><h3><span class="num">A</span>Surface temperature</h3><p>How hot the ground or the seat is. Shade drops this a lot, because the surface never absorbs the sunlight. This is the number that decides whether a bench burns your leg.</p></div>
+  <div class="card"><h3><span class="num">B</span>Air temperature</h3><p>How hot the air is. Shade drops this only a little. Trees drop it more than a roof does, because of the water leaving their leaves.</p></div>
+  <p class="src">That difference is why the same amount of shadow can feel different depending on what is making it. It is also why I measure the shaded area and not only the temperature: shade only helps the part of the yard it actually covers.</p>
+</div></section>
+
+<section id="evidence"><div class="wrap">
+  <p class="kicker">03 &middot; The evidence</p>
+  <h2>What the measurements show</h2>
+  <p>I did not measure any of the numbers in this section. Other people did, and each number has its source under it. My own numbers are in the measurement section, and that table is empty until I go out and fill it.</p>
+
+  <p>One study from Arizona is the clearest example I found, because it measured exactly the situation of a school: a place where children play, with a surface that gets very hot. The rubber play surface reached 87.2&deg;C in full sun at noon. That is close to boiling water, and it is why children get burns. In the shade of a tree, the same surface measured 42.2&deg;C. Under a shade sail it measured 46.7&deg;C. The air that day was 41.6&deg;C.</p>
+  <div class="fig">
+    <p class="cap">Same surface, same day, same hour &middot; surface temperature in &deg;C</p>
+    <div class="bar hot"><div class="lbl">Full sun</div><div class="track"><div class="fill" style="width:100%">87.2&deg;C</div></div></div>
+    <div class="bar mid"><div class="lbl">Under a shade sail</div><div class="track"><div class="fill" style="width:54%">46.7&deg;C</div></div></div>
+    <div class="bar low"><div class="lbl">Under a tree</div><div class="track"><div class="fill" style="width:48%">42.2&deg;C</div></div></div>
+    <p class="note">Air temperature that day: 41.6&deg;C. Both kinds of shade brought the surface almost down to the air temperature, which is what shade is for.</p>
+    <p class="src"><b>Source:</b> Texas Tech University, reporting Jennifer Vanos and colleagues' playground study in Gilbert, Arizona. <a href="https://www.newswise.com/articles/dangerously-hot-playground-temperatures-explored-by-researcher">newswise.com/articles/dangerously-hot-playground-temperatures-explored-by-researcher</a></p>
+  </div>
+
+  <div class="card"><h3>Tree shade cut pavement temperature by about 20&deg;C</h3><p>In a Sydney trial, unshaded road and car park surfaces were compared with surfaces under tree canopy. Tree shade reduced the temperature of uncoated pavement by about 20&deg;C. The shade did the cooling, not the colour of the surface.</p><p class="src"><b>Source:</b> City of Parramatta, <i>Cool Roads Trial 2021</i> <a href="https://www.cityofparramatta.nsw.gov.au/files/assets/public/v/2/publications/environment/cool-roads-trial-2021.pdf">cityofparramatta.nsw.gov.au &middot; cool-roads-trial-2021.pdf</a></p></div>
+
+  <div class="card"><h3>The surface under the shade matters too</h3><p>Researchers measured 471 trees across Sydney and compared the shaded and sunny surface next to each one. Shade cooled bark mulch by 24.8&deg;C, bare soil by 22.1&deg;C, asphalt by 20.9&deg;C, grass by 18.5&deg;C and concrete pavers by 17.5&deg;C. That matters for a school yard: shading concrete helps, but shading soil or planted ground helps more.</p><p class="src"><b>Source:</b> Kaluarachichi, Tjoelker and Pfautsch, <i>Temperature Reduction in Urban Surface Materials through Tree Shading</i>, Forests 2020 <a href="https://www.mdpi.com/1999-4907/11/11/1141">mdpi.com/1999-4907/11/11/1141</a></p></div>
+
+  <div class="card"><h3>Greener areas are about 1.6&deg;C cooler than bare ones</h3><p>A review of 308 studies found that, on average, urban forests were 3.0&deg;F (1.6&deg;C) cooler than urban areas without greenery. That is the air temperature, not the surface, so it is a small number. It is also the number that only living plants produce.</p><p class="src"><b>Source:</b> US EPA, <i>Benefits of Trees and Vegetation</i> <a href="https://www.epa.gov/heatislands/benefits-trees-and-vegetation">epa.gov/heatislands/benefits-trees-and-vegetation</a></p></div>
+
+  <div class="pull">
+    <p>Shade is not a small comfort. On a hot day it is the difference between a surface children can touch and one they cannot.</p>
+    <cite>My reading of the Arizona and Sydney measurements above. The surfaces in full sun were 20 to 45&deg;C hotter than the shaded ones.</cite>
+  </div>
+</div></section>
+
+<section id="shade"><div class="wrap">
+  <p class="kicker">04 &middot; The shortage</p>
+  <h2>Why shade is scarce in the first place</h2>
+  <p>School yards are usually built to be cheap and easy to clean: a big flat concrete area, a wall around it, and very little planted. That is exactly the design that gets hottest, and it is the design most schools have.</p>
+  <p>Research on playgrounds finds the same thing again and again: shade is the exception, not the rule. A study of 100 play spaces in the United States found that both natural shade and built shade were limited, and that surface temperatures changed a lot depending on the material and on whether there was shade over it.</p>
+  <p class="src"><b>Source:</b> <i>Shade provision in public playgrounds for thermal safety and sun protection: a case study across 100 play spaces in the United States</i>, Landscape and Urban Planning <a href="https://www.sciencedirect.com/science/article/abs/pii/S0169204618309174">sciencedirect.com/science/article/abs/pii/S0169204618309174</a></p>
+
+  <p style="margin-top:22px">There is a second reason, and it is the one my project is about. Shade that exists is not the same as shade you can use. A shaded strip against a wall is not usable if there is nowhere to sit. A shaded area is not usable if it is on the other side of the yard from where break happens, or if one group takes it every day, or if the shade is only there at 9 in the morning and gone by the time break starts at noon.</p>
+  <p>So in my project, <b>usable shaded space</b> means three things together: it is in shade at the time students are actually outside, it is big enough for people to sit or stand in, and it is open to everyone, not blocked off.</p>
+  <div class="blanks">
+    <p><b>My working definition:</b> a square metre of courtyard counts as usable shaded space when it is in shade during break, it is on ground students are allowed to be on, and there is room to sit.</p>
+    <p>Everything outside those three conditions I count as <b>unshaded</b>, even if it looks green on the plan.</p>
+  </div>
+  <p class="src" style="margin-top:18px">This is my own definition, not a standard one. I wrote it down so that my numbers mean the same thing every time I measure, and so that someone else could repeat it.</p>
+</div></section>
+
+<section id="method"><div class="wrap">
+  <p class="kicker">05 &middot; My own measurements</p>
+  <h2>How I will measure the shaded space myself</h2>
+  <p>This is my part of the project. Nobody else has measured our courtyard, so every number below is a blank that I fill in myself. The table at the end is empty on purpose. The grey row is only there to show the format.</p>
+
+  <h3 style="margin-top:26px">What I need</h3>
+  <p>A tape measure (or the measure app on my phone), graph paper, a pencil, four coloured pens, a clock, and a phone camera. For the temperature step, an infrared thermometer: the GLOBE programme uses one for its surface temperature protocol, which is the method schools use to measure ground temperature properly.</p>
+  <p class="src"><b>Source for the temperature method:</b> GLOBE Program, <i>Surface Temperature Protocol</i> <a href="https://www.globe.gov/web/atmosphere/protocols/surface-temperature">globe.gov/web/atmosphere/protocols/surface-temperature</a></p>
+
+  <h3 style="margin-top:26px">Step 1: draw the courtyard and measure it</h3>
+  <p>I draw the courtyard on graph paper, roughly to scale, and mark the walls, the buildings, the trees, the existing shade sail if there is one, the benches and the doors. Then I measure the outside edges with the tape and work out the total area: length times width. If the yard is not a rectangle, I split it into rectangles and add them up.</p>
+
+  <h3 style="margin-top:26px">Step 2: mark the shade four times in one day</h3>
+  <p>On a clear sunny day I go out at 10:00, 12:00, 13:00 and 14:00, which are the times students are actually outside. At each time I shade in, with a different colour, every part of the yard that is in shadow: shadow from a building, from a tree, from a sail, from anything. I also take a photo of the yard from the same spot each time, so I have proof of what I marked.</p>
+  <p>The point of four times is that shade moves. A yard can look fine at 10 in the morning and have almost nothing left at 1 in the afternoon, which is exactly when break is.</p>
+
+  <h3 style="margin-top:26px">Step 3: turn the shading into square metres</h3>
+  <p>I count the graph squares inside the shaded part at each time, multiply by the area of one square, and add the patches together. Then:</p>
+  <div class="blanks">
+    <p><b>Percentage of the courtyard in shade</b> = shaded area &divide; total courtyard area &times; 100</p>
+    <p>I do this four times, once for each hour, and I keep all four numbers. The lowest one is the one that matters, because that is the worst moment of the school day.</p>
+  </div>
+
+  <h3 style="margin-top:26px">Step 4: count how many students can actually use it</h3>
+  <p>Shade is only useful if there is somewhere to sit. At each time I count the benches and the seats that are inside the shade, and I measure the open shaded floor that students are allowed to sit on. To turn that into a number of students I allow about half a square metre per student sitting down. That allowance is my own assumption, so I write it down next to my result instead of hiding it.</p>
+  <p>Then I compare it with reality: I count how many students are outside at break, and how many of them are standing in the sun or in the corridors. The gap between those two numbers is the shortage my project is about.</p>
+
+  <h3 style="margin-top:26px">Step 5: measure the temperature in the sun and in the shade</h3>
+  <p>As extra evidence, I measure the ground temperature in the sun and in the shade at the same moment, on the same kind of ground, so the surface is not what changes the result. I take three readings in each spot and average them, and I note the air temperature in the shade. I hold the thermometer at the same distance and angle every time.</p>
+
+  <h3 style="margin-top:26px">How I keep it fair</h3>
+  <p>Same person measuring, same tape, same times, same method. Clear sky only: a cloudy day makes every number useless. I repeat the whole thing on three different days and use the average, and I write down anything unusual that day, like a school event, cleaning, or a class being kept inside.</p>
+
+  <h3 style="margin-top:34px">My results table</h3>
+  <p>Empty until I measure. The grey row shows the format only; those numbers are made up to show the shape of a row, not measured.</p>
+  <table class="data wide">
+    <thead><tr>
+      <th>Date</th><th>Time</th><th>Total yard m&sup2;</th><th>Shaded m&sup2;</th><th>% shaded</th><th>Seats in shade</th><th>Students outside</th><th>Notes</th>
+    </tr></thead>
+    <tbody>
+      <tr class="example"><td>2026-12-22</td><td>13:00</td><td>420</td><td>60</td><td>14%</td><td>12</td><td>90</td><td>clear sky</td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <p class="src" style="border:0;padding-top:4px">The grey row is an example of the format only. It is not a measurement of my school.</p>
+
+  <h3 style="margin-top:30px">My temperature table</h3>
+  <table class="data">
+    <thead><tr><th>Date</th><th>Time</th><th>Ground</th><th>Sun &deg;C (3 readings)</th><th>Shade &deg;C (3 readings)</th><th>Air in shade &deg;C</th></tr></thead>
+    <tbody>
+      <tr class="example"><td>2026-12-22</td><td>13:00</td><td>concrete</td><td>48 / 49 / 47</td><td>33 / 34 / 33</td><td>31</td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <p class="src" style="border:0;padding-top:4px">Grey row: example of the format only, not a real reading.</p>
+
+  <div class="blanks">
+    <p><b>What I still have to fill in:</b></p>
+    <p>Total courtyard area: <span class="blank"></span> m&sup2; &nbsp;&middot;&nbsp; Lowest shaded area during break: <span class="blank"></span> m&sup2; &nbsp;&middot;&nbsp; That is <span class="blank"></span>% of the yard</p>
+    <p>Students who can sit in the shade: <span class="blank"></span> &nbsp;&middot;&nbsp; Students outside at break: <span class="blank"></span> &nbsp;&middot;&nbsp; Shortage: <span class="blank"></span></p>
+  </div>
+</div></section>
+
+<section id="answer"><div class="wrap">
+  <p class="kicker">06 &middot; What the numbers mean</p>
+  <h2>What I will do with my results</h2>
+  <p>My tables give me three numbers: the percentage of the courtyard in shade at the worst hour of break, the number of students who can sit in that shade, and the number of students who are outside. Those three decide what the result actually means. There are four possible answers, and they are not the same problem.</p>
+
+  <div class="card"><h3><span class="num">1</span>If the shaded area is small at break time</h3><p>Then the yard has a real shortage of shade, and the shortage is worst exactly when students are outside. The fix is to add shade where the gap is. That can be planting, or a built structure, but the size and the position come from my plan, not from a guess.</p></div>
+
+  <div class="card"><h3><span class="num">2</span>If the shade is there, but only in the morning</h3><p>Then the yard does not have a shade problem, it has a timing problem. The shade exists when nobody is outside and disappears when break starts. That is a design problem: the shade needs to be over the area that is used at the hour it is used.</p></div>
+
+  <div class="card"><h3><span class="num">3</span>If the shade is there but there is nowhere to sit</h3><p>Then the problem is seating, not shade. A shaded strip against a wall looks fine on a plan and is useless at break. In that case the answer is benches in the right place, which is much cheaper than adding shade.</p></div>
+
+  <div class="card"><h3><span class="num">4</span>If the shade is there and big enough, but one group takes it</h3><p>Then the problem is access, not area. The square metres exist, but they are not open to everyone. That is the part of my question that a plan cannot show, which is why I count students and not only metres.</p></div>
+
+  <p style="margin-top:26px">The test I will use is simple: <b>is there enough shaded space for every student who is outside at break?</b> I work that out by dividing the usable shaded area by the half square metre per student sitting, and comparing it with the number of students I counted. If the first number is smaller than the second, the school has a shaded space shortage and I can say by how much, in students and in square metres.</p>
+
+  <div class="answer">
+    <p class="q">What I would give the school</p>
+    <p>One number for the worst hour of break, one plan of the yard with the shade marked at four times of day, the gap in students, and the part of the yard where adding shade would fix the most of that gap. That is something the school can act on, and something I can measure again next year to see if it worked.</p>
+  </div>
+
+  <p class="src" style="margin-top:22px">What I will not claim: I will not claim my courtyard is typical, and I will not claim my numbers apply to any other school. One yard, three days, one season. That is a real limit of the project and it belongs in the conclusion, not in a footnote.</p>
+</div></section>
+
+<section id="learned"><div class="wrap">
+  <p class="kicker">07 &middot; What I learned</p>
+  <h2>How this project connects to the course</h2>
+  <div class="card"><h3>Greenhouse effect unit</h3><p>I can now explain the greenhouse effect in order: sunlight in, absorption by the surface, heat given back as long-wave radiation, and gases in the air trapping part of it. I can also explain why hard surfaces make it worse in a city, and why shade interrupts the process at the very first step.</p></div>
+  <div class="card"><h3>Collecting and analysing evidence</h3><p>I used published measurements for the science and my own measurements for my school, and I kept them separate. I learned that a number without its source, or without the conditions it was measured in, is not evidence.</p></div>
+  <div class="card"><h3>Comparing alternatives and making a decision</h3><p>Once the numbers show a shortage, there is more than one way to add shade, and they are not equal. Comparing them means looking past the price to how fast the shade arrives, who looks after it, what it needs, and whether it still works in ten years.</p></div>
+  <div class="card"><h3>Critical thinking and problem solving</h3><p>The studies I found are from Australia and Arizona, not Egypt, so I cannot copy their numbers into my school. I also had to separate surface temperature from air temperature, and shade that exists from shade a student can actually sit in.</p></div>
+  <div class="card"><h3>Science, environment and sustainability</h3><p>Shade is a small design decision with a real effect on health and comfort, and it is not free. Working out how much shade a yard is missing, and what it would take to add it, is what sustainability looks like at the scale of one school.</p></div>
+</div></section>
+
+<footer><div class="wrap">
+  <h4>Sources</h4>
+  <ol>
+    <li><b>US EPA, What Are Heat Islands?</b> Heat island effect, hard surfaces, daytime and night-time temperature differences. <a href="https://www.epa.gov/heatislands/what-are-heat-islands">https://www.epa.gov/heatislands/what-are-heat-islands</a></li>
+    <li><b>US EPA, Benefits of Trees and Vegetation</b> Shade and evapotranspiration, and the review of 308 studies showing urban forests 1.6&deg;C cooler. <a href="https://www.epa.gov/heatislands/benefits-trees-and-vegetation">https://www.epa.gov/heatislands/benefits-trees-and-vegetation</a></li>
+    <li><b>Texas Tech University (Vanos et al.), playground surface temperatures in Gilbert, Arizona</b> 87.2&deg;C in sun, 42.2&deg;C under a tree, 46.7&deg;C under a shade sail, air 41.6&deg;C. <a href="https://www.newswise.com/articles/dangerously-hot-playground-temperatures-explored-by-researcher">https://www.newswise.com/articles/dangerously-hot-playground-temperatures-explored-by-researcher</a></li>
+    <li><b>City of Parramatta, Cool Roads Trial 2021</b> Tree shade reduced uncoated pavement temperature by about 20&deg;C. <a href="https://www.cityofparramatta.nsw.gov.au/files/assets/public/v/2/publications/environment/cool-roads-trial-2021.pdf">https://www.cityofparramatta.nsw.gov.au/files/assets/public/v/2/publications/environment/cool-roads-trial-2021.pdf</a></li>
+    <li><b>Kaluarachichi, Tjoelker and Pfautsch, Forests 2020</b> Shade cooling by surface type, 471 trees in Sydney. <a href="https://www.mdpi.com/1999-4907/11/11/1141">https://www.mdpi.com/1999-4907/11/11/1141</a></li>
+    <li><b>Shade provision in public playgrounds, Landscape and Urban Planning</b> Study of 100 play spaces: natural and built shade are both limited. <a href="https://www.sciencedirect.com/science/article/abs/pii/S0169204618309174">https://www.sciencedirect.com/science/article/abs/pii/S0169204618309174</a></li>
+    <li><b>APAnews / Egyptian Meteorological Authority, May 2025</b> Cairo at 40&deg;C in the shade, 43&deg;C in Luxor and Aswan. <a href="https://apanews.net/egypt-bakes-under-brief-but-intense-43c-heatwave/">https://apanews.net/egypt-bakes-under-brief-but-intense-43c-heatwave/</a></li>
+    <li><b>GLOBE Program, Surface Temperature Protocol</b> The standard school method for measuring surface temperature with an infrared thermometer. <a href="https://www.globe.gov/web/atmosphere/protocols/surface-temperature">https://www.globe.gov/web/atmosphere/protocols/surface-temperature</a></li>
+  </ol>
+  <p class="note">English research project on shaded space access in a school courtyard. Every published number on this page has its source directly under it. The measurement tables are mine, and they stay blank until I fill them in.</p>
+</div></footer>
+
+</body>
+</html>
